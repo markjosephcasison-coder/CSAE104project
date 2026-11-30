@@ -1,0 +1,637 @@
+:root {
+  /* Original Color Palette */
+  --royal-blue: #2525A8;
+  --soft-blue: #DCE9F8;
+  --light-lavender: #F1EFFB;
+  --lavender: #D8D5FA;
+  --leaf-green: #A8D88D;
+  --white: #FFFFFF;
+  --charcoal: #30343B;
+
+  /* Mapped to existing styles4.css variables */
+  --brand: var(--royal-blue);
+  --brand-dark: #1B1B80;
+  --page: var(--light-lavender);
+  --card: var(--white);
+  --text: var(--charcoal);
+  --muted: #4B5563;
+  --border: var(--lavender);
+  --badge-bg: var(--soft-blue);
+  --input-bg: var(--white);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+}
+
+.hidden {
+  display: none !important;
+}
+
+section {
+  scroll-margin-top: 25px;
+}
+
+.section-container {
+  width: 90%;
+  max-width: 1120px;
+  margin: auto;
+  padding: 55px 0;
+}
+
+/* =========================
+   TOP UTILITY BAR
+========================= */
+.top-bar {
+  background: var(--page);
+  padding: 8px 4%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+/* =========================
+   SPLASH SCREEN
+========================= */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--soft-blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  transition: opacity 0.4s ease;
+}
+
+#splash-screen img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+#splash-screen h1 {
+  color: var(--brand);
+  font-size: 28px;
+}
+
+#splash-screen p {
+  color: var(--muted);
+}
+
+.loader {
+  width: 36px;
+  height: 36px;
+  margin-top: 10px;
+  border: 4px solid rgba(26, 58, 138, 0.2);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+#splash-screen.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================
+   HEADER & NAVBAR
+========================= */
+.school-header {
+  background: var(--soft-blue);
+  padding: 16px 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.school-brand img {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+
+.school-brand h1 {
+  color: var(--brand);
+  font-size: 23px;
+}
+
+.school-brand p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+  font-size: 14px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  background: rgba(26, 58, 138, 0.1);
+  color: var(--brand);
+}
+
+#login-button,
+#theme-toggle {
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+#login-button {
+  background: var(--brand);
+  color: #FFFFFF;
+  border: 1px solid var(--brand);
+}
+
+#login-button:hover {
+  background: var(--brand-dark);
+}
+
+#theme-toggle {
+  background: var(--card);
+  color: var(--brand);
+  border: 1px solid var(--brand);
+}
+
+#theme-toggle:hover {
+  background: var(--brand);
+  color: #FFFFFF;
+}
+
+/* =========================
+   WELCOME HERO CARD
+========================= */
+.welcome-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.welcome-content {
+  flex: 1;
+}
+
+.small-heading {
+  color: var(--brand);
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.welcome-content h2 {
+  color: var(--brand);
+  font-size: 32px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.welcome-content p:not(.small-heading) {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.welcome-image {
+  flex: 1.1;
+}
+
+.welcome-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.main-button {
+  display: inline-block;
+  background: var(--brand);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 11px 22px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.main-button:hover {
+  background: var(--brand-dark);
+}
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+.section-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-heading h2 {
+  color: var(--brand);
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.section-heading p:not(.small-heading) {
+  color: var(--muted);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* =========================
+   ABOUT / 01 02 03 CARDS
+========================= */
+.value-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.value-card {
+  background: var(--card);
+  padding: 26px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.value-number {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--badge-bg);
+  color: var(--brand);
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.value-card h3 {
+  color: var(--brand);
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.value-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================
+   NOTICES (2 CARDS)
+========================= */
+.notice-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.notice-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid #74B843;
+  padding: 24px;
+  border-radius: 10px;
+}
+
+.notice-label {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--brand);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.notice-card h3 {
+  color: var(--brand);
+  margin-bottom: 4px;
+  font-size: 18px;
+}
+
+.notice-meta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* =========================
+   EVENTS TABLE
+========================= */
+.events-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 45px 35px;
+  margin-bottom: 55px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--brand);
+  color: #FFFFFF;
+  font-size: 14px;
+}
+
+/* =========================
+   POST FORM
+========================= */
+.post-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 45px 35px;
+  margin-bottom: 55px;
+}
+
+.notice-form {
+  max-width: 680px;
+  margin: auto;
+}
+
+.notice-form label,
+.modal-content label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  margin: 14px 0 6px;
+}
+
+.notice-form input,
+.notice-form select,
+.notice-form textarea,
+.modal-content input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.notice-form input:focus,
+.notice-form select:focus,
+.notice-form textarea:focus,
+.modal-content input:focus {
+  outline: 2px solid var(--soft-blue);
+  border-color: var(--brand);
+}
+
+.notice-form button {
+  margin-top: 18px;
+}
+
+.form-message {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #DC2626;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.school-footer {
+  background: var(--soft-blue);
+  text-align: center;
+  padding: 28px 15px;
+  border-top: 1px solid var(--border);
+}
+
+.school-footer h3 {
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.copyright {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =========================
+   MODALS
+========================= */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1500;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  background: var(--card);
+  width: 100%;
+  max-width: 400px;
+  padding: 28px;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--text);
+  border: 1px solid var(--border);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content h2 {
+  color: var(--brand);
+  margin-bottom: 6px;
+}
+
+.modal-logo {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.close-modal {
+  position: absolute;
+  right: 15px;
+  top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.modal-content form {
+  text-align: left;
+}
+
+.modal-content form button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.switch-text {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+#switch-auth {
+  color: var(--brand);
+  font-weight: bold;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.welcome-modal-content .main-button {
+  margin-top: 18px;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark-mode {
+  --page: #131722;
+  --card: #1E2433;
+  --soft-blue: #182032;
+  --text: #F1F5F9;
+  --muted: #CBD5E1;
+  --border: #334155;
+  --badge-bg: #2B3954;
+  --input-bg: #131722;
+}
+
+body.dark-mode .school-brand h1,
+body.dark-mode .section-heading h2,
+body.dark-mode .value-card h3,
+body.dark-mode .notice-card h3,
+body.dark-mode .school-footer h3,
+body.dark-mode .welcome-content h2,
+body.dark-mode .modal-content h2,
+body.dark-mode .small-heading,
+body.dark-mode .value-number,
+body.dark-mode .notice-label,
+body.dark-mode #switch-auth,
+body.dark-mode #splash-screen h1 {
+  color: #93C5FD;
+}
+
+body.dark-mode #theme-toggle {
+  background: #1E2433;
+  color: #93C5FD;
+  border-color: #93C5FD;
+}
+
+body.dark-mode #theme-toggle:hover {
+  background: #93C5FD;
+  color: #131722;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 850px) {
+  .welcome-card {
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .value-container,
+  .notice-container {
+    grid-template-columns: 1fr;
+  }
+
+  .events-section,
+  .post-section {
+    padding: 30px 20px;
+  }
+}
+
+
