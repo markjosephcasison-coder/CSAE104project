@@ -1,304 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bail Elementary School</title>
-  <link rel="stylesheet" href="styles4.css">
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Bail Elementary School</title>
+   <link rel="stylesheet" href="styles4.css">
 </head>
 <body>
 
-  <!-- TOP UTILITY BAR -->
-  <div class="top-bar">
-    <button id="theme-toggle" type="button">Dark Mode</button>
-  </div>
+   <!-- TOP BAR -->
+   <div class="top-bar">
+      <button id="theme-toggle" type="button">Dark Mode</button>
+   </div>
 
-  <!-- SPLASH SCREEN -->
-  <div id="splash-screen">
-    <img src="bail-elementary-logo.png" alt="Bail Elementary School Logo">
-    <h1>Bail Elementary School</h1>
-    <p>Santo Tomas, La Union</p>
-    <div class="loader"></div>
-  </div>
+   <!-- SPLASH SCREEN -->
+   <div id="splash-screen">
+      <img src="bail-elementary-logo.png"
+           alt="Bail Elementary School Logo"
+           class="splash-logo">
+      <h1>Bail Elementary School</h1>
+      <p>Santo Tomas, La Union</p>
+      <div class="loader"></div>
+   </div>
 
-  <!-- HEADER -->
-  <header class="school-header">
-    <div class="school-brand">
-      <img src="bail-elementary-logo.png" alt="Bail Elementary School Logo">
-      <div>
-        <h1>Bail Elementary School</h1>
-        <p>Santo Tomas, La Union</p>
-      </div>
-    </div>
+   <!-- HEADER -->
+   <header>
+      <div class="school-brand">
+         <img src="bail-elementary-logo.png"
+              alt="Bail Elementary School Logo"
+              class="school-logo">
 
-    <nav class="main-nav">
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#notices">Notices</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#post">Post</a></li>
-      </ul>
-
-      <button id="login-button" type="button">Log In / Sign Up</button>
-    </nav>
-  </header>
-
-  <main>
-
-    <!-- WELCOME SECTION -->
-    <section id="home" class="welcome section-container">
-      <div class="welcome-card">
-        <div class="welcome-content">
-          <p class="small-heading">WELCOME TO</p>
-          <h2>Bail Elementary School</h2>
-          <p>
-            A place where young minds grow, dreams begin, and every child is
-            encouraged to learn, explore, and discover their potential.
-          </p>
-          <a href="#about" class="main-button">Discover More</a>
-        </div>
-
-        <div class="welcome-image">
-          <img src="bail-elementary-campus.jpg" alt="Bail Elementary School 101090">
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about-section section-container">
-      <div class="section-heading">
-        <p class="small-heading">OUR PURPOSE</p>
-        <h2>What We Aim to Offer</h2>
-        <p>
-          We aim to provide a welcoming environment where students can learn, grow, and build meaningful
-          connections.
-        </p>
+         <div class="school-info">
+            <h1>Bail Elementary School</h1>
+            <p>Santo Tomas, La Union</p>
+         </div>
       </div>
 
-      <div class="value-container">
-        <article class="value-card">
-          <div class="value-number">01</div>
-          <h3>Learning</h3>
-          <p>
-            Develop essential knowledge and skills through classroom learning and
-            educational activities.
-          </p>
-        </article>
+      <!-- NAVIGATION -->
+      <nav>
+         <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#post">Post</a></li>
+         </ul>
 
-        <article class="value-card">
-          <div class="value-number">02</div>
-          <h3>Students</h3>
-          <p>
-            Encourage creativity, confidence, responsibility, and personal growth.
-          </p>
-        </article>
+         <div class="auth-buttons">
+            <button id="open-login-btn" type="button">Log In</button>
+            <button id="open-signup-btn" type="button">Sign Up</button>
+         </div>
+      </nav>
+   </header>
 
-        <article class="value-card">
-          <div class="value-number">03</div>
-          <h3>Community</h3>
-          <p>
-            Build friendships, teamwork, cooperation, and respect among pupils and teachers.
-          </p>
-        </article>
-      </div>
-    </section>
+   <main>
 
-    <!-- NOTICES SECTION -->
-    <section id="notices" class="content-section section-container">
-      <div class="section-heading">
-        <p class="small-heading">STAY INFORMED</p>
-        <h2>Announcements / Latest Notices</h2>
-        <p>Stay updated with important school information and announcements.</p>
-      </div>
+      <!-- 1. WELCOME SECTION -->
+      <section id="home" class="welcome">
 
-      <div class="notice-container">
-        <article class="notice-card">
-          <span class="notice-label">Academic</span>
-          <h3>Library Hours Extended</h3>
-          <p class="notice-meta">December 18, 2026</p>
-          <p>The library stays open until 4.</p>
-        </article>
+         <div class="welcome-content">
+            <p class="welcome-label">WELCOME TO</p>
 
-        <article class="notice-card">
-          <span class="notice-label">General</span>
-          <h3>School Updates</h3>
-          <p class="notice-meta">School Announcement</p>
-          <p>Please check this section regularly for important school updates.</p>
-        </article>
-      </div>
-    </section>
+            <h2>Bail Elementary School</h2>
 
-    <!-- EVENTS SECTION -->
-    <section id="events" class="events-section section-container">
-      <div class="section-heading">
-        <p class="small-heading">MARK YOUR CALENDAR</p>
-        <h2>Upcoming Events / Agendas</h2>
-        <p>Keep track of important school activities and upcoming schedules.</p>
-      </div>
+            <p>
+               A place where young minds grow, dreams begin,
+               and every child is encouraged to learn, explore,
+               and discover their potential.
+            </p>
 
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Event / Activity</th>
-              <th>Date</th>
-              <th>Category</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>School Enrollment</td>
-              <td>July 03</td>
-              <td>Academic</td>
-            </tr>
-            <tr>
-              <td>Programming Contest Registration</td>
-              <td>September 25</td>
-              <td>School Activity</td>
-            </tr>
-            <tr>
-              <td>School Community Activity</td>
-              <td>To be announced</td>
-              <td>Community</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+            <a href="#about" class="main-button">
+               Discover More
+            </a>
+         </div>
 
-    <!-- POST SECTION -->
-    <section id="post" class="post-section section-container">
-      <div class="section-heading">
-        <p class="small-heading">SHARE AN UPDATE</p>
-        <h2>Post Notices, Events, or Announcements</h2>
-        <p>Submit information that may help keep the school community informed.</p>
-      </div>
+         <div class="welcome-image">
+            <img src="bail-elementary-campus.jpg"
+                 alt="Bail Elementary School Campus">
+         </div>
 
-      <form id="notice-form" class="notice-form">
-        <label for="post-title">Title</label>
-        <input
-          type="text"
-          id="post-title"
-          placeholder="Enter the title"
-          required>
+      </section>
 
-        <label for="post-category">Category</label>
-        <select id="post-category" required>
-          <option value="">Select a category</option>
-          <option value="Announcement">Announcement</option>
-          <option value="Notice">Notice</option>
-          <option value="Event">Event</option>
-        </select>
+      <!-- 2. WHAT WE AIM TO OFFER -->
+      <section id="about" class="about-section">
 
-        <label for="post-date">Date</label>
-        <input
-          type="date"
-          id="post-date"
-          required>
+         <div class="section-heading">
+            <p class="section-label">OUR PURPOSE</p>
+            <h2>What We Aim to Offer</h2>
+            <p>
+               We aim to provide a welcoming environment where
+               students can learn, grow, and build meaningful
+               connections.
+            </p>
+         </div>
 
-        <label for="post-message-input">Message</label>
-        <textarea
-          id="post-message-input"
-          rows="5"
-          placeholder="Write your message here..."
-          required></textarea>
+         <div class="values-container">
 
-        <label for="post-email">Your Email</label>
-        <input
-          type="email"
-          id="post-email"
-          placeholder="Enter your email"
-          required>
+            <article class="value-card">
+               <div class="value-icon">
+                  <span>01</span>
+               </div>
+               <h3>Learning</h3>
+               <p>
+                  Develop essential knowledge and skills through
+                  classroom learning and educational activities.
+               </p>
+            </article>
 
-        <button type="submit" class="main-button">
-          Submit Notice
-        </button>
+            <article class="value-card">
+               <div class="value-icon">
+                  <span>02</span>
+               </div>
+               <h3>Students</h3>
+               <p>
+                  Encourage creativity, confidence, responsibility,
+                  and personal growth.
+               </p>
+            </article>
 
-        <p id="post-message" class="form-message" aria-live="polite"></p>
-      </form>
-    </section>
+            <article class="value-card">
+               <div class="value-icon">
+                  <span>03</span>
+               </div>
+               <h3>Community</h3>
+               <p>
+                  Build friendships, teamwork, cooperation,
+                  and respect among pupils and teachers.
+               </p>
+            </article>
 
-  </main>
+         </div>
+      </section>
 
-  <!-- FOOTER -->
-  <footer class="school-footer">
-    <h3>Bail Elementary School</h3>
-    <p>Santo Tomas, La Union</p>
-    <p class="copyright">
-      &copy; 2026 Bail Elementary School. All Rights Reserved.
-    </p>
-  </footer>
+      <!-- 3. ANNOUNCEMENTS / LATEST NOTICES -->
+      <section id="notices" class="content-section">
 
-  <!-- LOGIN / SIGNUP MODAL -->
-  <div id="auth-modal" class="modal">
-    <div class="modal-content">
-      <button class="close-modal" id="close-auth" type="button">&times;</button>
+         <div class="section-heading">
+            <p class="section-label">STAY INFORMED</p>
+            <h2>Announcements / Latest Notices</h2>
+            <p>
+               Stay updated with important school information
+               and announcements.
+            </p>
+         </div>
 
-      <img src="bail-elementary-logo.png" alt="School Logo" class="modal-logo">
+         <div class="notice-toolbar">
+            <input type="text"
+                   id="notice-search"
+                   placeholder="Type keywords (e.g. academic, library, updates)..."
+                   aria-label="Search notices">
+         </div>
 
-      <h2 id="auth-title">Log In</h2>
-      <p id="auth-description">Welcome back to Bail Elementary School.</p>
+         <div class="notice-container" id="notice-list"></div>
+      </section>
 
-      <form id="auth-form">
-        <div id="name-group" class="hidden">
-          <label for="auth-name">Full Name</label>
-          <input
-            type="text"
-            id="auth-name"
-            placeholder="Enter your full name">
-        </div>
+      <!-- 4. UPCOMING EVENTS -->
+      <section id="events" class="content-section events-section">
 
-        <label for="auth-email">Email Address</label>
-        <input
-          type="email"
-          id="auth-email"
-          placeholder="Enter your email"
-          required>
+         <div class="section-heading">
+            <p class="section-label">MARK YOUR CALENDAR</p>
+            <h2>Upcoming Events / Agendas</h2>
+            <p>
+               Keep track of important school activities
+               and upcoming schedules.
+            </p>
+         </div>
 
-        <label for="auth-password">Password</label>
-        <input
-          type="password"
-          id="auth-password"
-          placeholder="Enter your password"
-          required>
+         <div class="table-wrap">
+            <table>
+               <thead>
+                  <tr>
+                     <th>Event / Activity</th>
+                     <th>Date</th>
+                     <th>Category</th>
+                  </tr>
+               </thead>
 
-        <div id="confirm-group" class="hidden">
-          <label for="auth-confirm">Confirm Password</label>
-          <input
-            type="password"
-            id="auth-confirm"
-            placeholder="Confirm your password">
-        </div>
+               <tbody>
+                  <tr>
+                     <td>School Enrollment For Transferee </td>
+                     <td>January 3 to  10 </td>
+                     <td>Academic</td>
+                  </tr>
 
-        <button type="submit" class="main-button" id="auth-submit">
-          Log In
-        </button>
-      </form>
+                
 
-      <p id="auth-message" class="form-message" aria-live="polite"></p>
+                  <tr>
+                     <td>Christmas Break (Complete all given requirements before the break so you won't worry anymore. Merry Christmas and Happy New Year!)</td>
+                     <td>December 18 to January 04</td>
+                     <td>School Schedule</td>
+                  </tr>
 
-      <p class="switch-text">
-        <span id="switch-description">Don't have an account?</span>
-        <button id="switch-auth" type="button">Sign Up</button>
+                  <tr>
+                     <td>School Community Activity</td>
+                     <td>To be announced</td>
+                     <td>Community</td>
+                  </tr>
+               </tbody>
+            </table>
+         </div>
+
+      </section>
+
+      <!-- 5. POST NOTICES / EVENTS / ANNOUNCEMENTS -->
+      <section id="post" class="content-section post-section">
+
+         <div class="section-heading">
+            <p class="section-label">SHARE AN UPDATE</p>
+            <h2>Post Notices, Events, or Announcements</h2>
+            <p>
+               Submit information that may help keep
+               the school community informed.
+            </p>
+         </div>
+
+         <form class="notice-form" id="notice-form">
+
+            <label for="title">Title</label>
+            <input type="text" id="title"
+                   placeholder="Enter the title" required>
+
+            <label for="category">Category</label>
+            <select id="category" required>
+               <option value="">Select a category</option>
+               <option value="Announcement">Announcement</option>
+               <option value="Event">Event</option>
+               <option value="Academic">Academic</option>
+               <option value="General">General</option>
+            </select>
+
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+
+            <label for="message">Message</label>
+            <textarea id="message"
+                      rows="5"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+            <label for="email">Your Email</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <button type="submit">Submit Notice</button>
+            <p id="post-message" class="form-message" aria-live="polite"></p>
+
+         </form>
+
+      </section>
+
+   </main>
+
+   <!-- FOOTER -->
+   <footer>
+      <h3>Bail Elementary School</h3>
+      <p>Santo Tomas, La Union</p>
+      <p class="copyright">
+         &copy; 2026 Bail Elementary School. All Rights Reserved.
       </p>
-    </div>
-  </div>
+   </footer>
 
-  <!-- WELCOME MODAL -->
-  <div id="welcome-modal" class="modal">
-    <div class="modal-content welcome-modal-content">
-      <img src="bail-elementary-logo.png" alt="School Logo" class="modal-logo">
+   <!-- LOG IN MODAL -->
+   <div id="login-modal" class="modal">
+      <div class="modal-content">
+         <h2>Log In</h2>
+         <p>Welcome back to Bail Elementary School.</p>
 
-      <h2 id="welcome-heading">Welcome!</h2>
-      <p>You have successfully logged in to Bail Elementary School.</p>
+         <form id="login-form">
+            <label for="login-email">Email Address</label>
+            <input type="email"
+                   id="login-email"
+                   placeholder="Enter your email"
+                   required>
 
-      <button id="logout-button" class="main-button" type="button">
-        Log Out
-      </button>
-    </div>
-  </div>
+            <label for="login-password">Password</label>
+            <input type="password"
+                   id="login-password"
+                   placeholder="Enter your password"
+                   required>
 
-  <script src="script.js"></script>
+            <button type="submit" class="main-button">Log In</button>
+         </form>
+
+         <p id="login-message" class="form-message" aria-live="polite"></p>
+
+         <button type="button" class="back-home-btn" data-back-home>
+            Back to Home Page
+         </button>
+      </div>
+   </div>
+
+   <!-- SIGN UP MODAL -->
+   <div id="signup-modal" class="modal">
+      <div class="modal-content">
+         <h2>Sign Up</h2>
+         <p>Create your Bail Elementary School account.</p>
+
+         <form id="signup-form">
+            <label for="signup-name">Full Name</label>
+            <input type="text"
+                   id="signup-name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <label for="signup-email">Email Address</label>
+            <input type="email"
+                   id="signup-email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label for="signup-password">Password</label>
+            <input type="password"
+                   id="signup-password"
+                   placeholder="At least 8 characters"
+                   required>
+
+            <label for="signup-confirm">Confirm Password</label>
+            <input type="password"
+                   id="signup-confirm"
+                   placeholder="Confirm your password"
+                   required>
+
+            <button type="submit" class="main-button">Create Account</button>
+         </form>
+
+         <p id="signup-message" class="form-message" aria-live="polite"></p>
+
+         <button type="button" class="back-home-btn" data-back-home>
+            Back to Home Page
+         </button>
+      </div>
+   </div>
+
+   <!-- WELCOME MODAL -->
+   <div id="welcome-modal" class="modal">
+      <div class="modal-content welcome-modal-content">
+         <h2 id="welcome-heading">Welcome!</h2>
+         <p>You have successfully logged in to Bail Elementary School.</p>
+
+         <button id="logout-button" class="main-button" type="button">
+            Log Out
+         </button>
+         <button type="button" class="back-home-btn" data-back-home>
+            Back to Home Page
+         </button>
+      </div>
+   </div>
+
+   <script type="module" src="script.js"></script>
 </body>
 </html>
+
+
