@@ -1,0 +1,380 @@
+
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+    --primary: #526D91;
+    --primary-dark: #344C6B;
+    --secondary: #DCD6F7;
+    --background: #F5F7FB;
+    --white: #FFFFFF;
+    --text: #303846;
+    --muted: #697586;
+    --border: #E1E6EF;
+
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 50px;
+
+    --radius: 12px;
+}
+
+
+/* =========================
+   GENERAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+
+/* =========================
+   HEADER AND NAVIGATION
+========================= */
+
+header {
+    background-color: var(--white);
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo h2 {
+    color: var(--primary-dark);
+    font-size: 24px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        var(--secondary),
+        #EAF0F8
+    );
+
+    padding: 100px 8%;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--primary-dark);
+}
+
+.hero-content > p:not(.subtitle) {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.hero-button:hover,
+.hero-button:focus-visible {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+    outline: 2px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   SECTION HEADINGS
+========================= */
+
+.announcements,
+.events {
+    padding: 70px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2,
+.about h2 {
+    font-size: 32px;
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+}
+
+
+/* =========================
+   ANNOUNCEMENT CARDS
+   CSS GRID
+========================= */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--white);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    margin: 18px 0 10px;
+    color: var(--primary-dark);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.card a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.card a:hover,
+.card a:focus-visible {
+    color: var(--primary-dark);
+    text-decoration: underline;
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.category {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.academic {
+    background-color: #E1EAF8;
+    color: #34577F;
+}
+
+.general {
+    background-color: #E9E3FA;
+    color: #66529B;
+}
+
+.event {
+    background-color: #DDF2E8;
+    color: #397457;
+}
+
+.reminder {
+    background-color: #FFF0D9;
+    color: #946A2D;
+}
+
+
+/* =========================
+   EVENTS SECTION
+========================= */
+
+.events {
+    background-color: #EAF0F8;
+}
+
+.event-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.event-card {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--primary);
+    transition: 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+}
+
+.event-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    padding: 80px 8%;
+    text-align: center;
+    background-color: var(--white);
+}
+
+.about-content {
+    max-width: 700px;
+    margin: auto;
+}
+
+.about-content p:last-child {
+    color: var(--muted);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background-color: var(--primary-dark);
+    color: var(--white);
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+
+/* =========================
+   RESPONSIVE DESIGN
+   BELOW 600px
+========================= */
+
+@media (max-width: 599px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 65px 25px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .announcements,
+    .events {
+        padding: 50px 20px;
+    }
+
+    .section-heading h2,
+    .about h2 {
+        font-size: 26px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .event-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        padding: 55px 25px;
+    }
+}

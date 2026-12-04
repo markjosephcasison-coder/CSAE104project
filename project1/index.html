@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Profile</title>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Personal Profile</h1>
+        <p>Welcome to my personal page!</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#hobbies">My Hobbies</a></li>
+            <li><a href="#schedule">My Schedule</a></li>
+            <li><a href="#contact">Contact Me</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- About Me Section -->
+        <section id="about">
+            <h2>About Me</h2>
+
+            <figure>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCAMTe6g8Bg6cwYeaI8-i5unHudi8tBvPN-YnZ-kFTae--rPrjDLA0Zdsa&s=10"
+                     alt=" photo that i get online"
+                     width="250">
+                <figcaption>Design</figcaption>
+            </figure>
+
+            <p>Hello! I am a student who is currently learning web development.
+               I enjoy exploring HTML and creating simple websites.
+               I am still learning, but I find web designing interesting
+               and enjoyable.</p>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section id="hobbies">
+            <h2>My Hobbies and Interests</h2>
+
+            <p>During my free time, I enjoy doing different activities
+               that help me relax and have fun.</p>
+
+            <ul>
+                <li>Web Designing - I enjoy creating and designing websites.</li>
+                <li>Watching Movies - I like watching movies during my free time.</li>
+                <li>Sleeping - I enjoy sleeping because it helps me relax.</li>
+            </ul>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule">
+            <h2>My Class Schedule</h2>
+
+            <table border="1">
+                <caption>My Weekly Class Schedule</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Monday</td>
+                        <td>Web Programming</td>
+                        <td>8:00 AM - 10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Computer Programming</td>
+                        <td>10:00 AM - 12:00 PM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>Database Management</td>
+                        <td>1:00 PM - 3:00 PM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Networking</td>
+                        <td>8:00 AM - 10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Friday</td>
+                        <td>Web Programming</td>
+                        <td>1:00 PM - 3:00 PM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+
+            <p>If you want to get in touch, you can fill out the form below.</p>
+
+            <form action="#" method="post">
+
+                <p>
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name"
+                           placeholder="Enter your name" required>
+                </p>
+
+                <p>
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email" required>
+                </p>
+
+                <p>
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age"
+                           min="1" max="120" required>
+                </p>
+
+                <p>
+                    <label for="interest">Your Interest:</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Choose an interest</option>
+                        <option value="web-designing">Web Designing</option>
+                        <option value="movies">Watching Movies</option>
+                        <option value="other">Other</option>
+                    </select>
+                </p>
+
+                <p>
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" name="message"
+                              rows="5" cols="30"
+                              placeholder="Write your message here"
+                              required></textarea>
+                </p>
+
+                <p>
+                    <input type="checkbox" id="agreement"
+                           name="agreement" required>
+                    <label for="agreement">
+                        I agree to submit this form.
+                    </label>
+                </p>
+
+                <button type="submit">Submit</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 My Personal Profile. All Rights Reserved.</p>
+        <p>Thank you for visiting my page!</p>
+    </footer>
+
+</body>
+</html>
