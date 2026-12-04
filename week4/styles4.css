@@ -1,4 +1,7 @@
 
+/* =========================================
+   COLOR PALETTE
+========================================= */
 
 :root {
    --royal-blue: #2525A8;
@@ -19,8 +22,16 @@
    --row-border: #E5E5E5;
    --input-border: #CCCCCC;
    --input-bg: var(--white);
+
+   --sidebar-width: 230px;
+   --modal-top: 150px;
+   --modal-bottom: 100px;
+   --navigation-top: 100px;
 }
 
+/* =========================================
+   GENERAL
+========================================= */
 
 * {
    box-sizing: border-box;
@@ -29,39 +40,39 @@
 }
 
 html {
-   scroll-behavior: smooth;
-   scroll-padding-top: 24px;
+   scroll-behavior: auto;
 }
 
 body {
-   font-family: Arial, sans-serif;
+   font-family: "Trebuchet MS", Arial, sans-serif;
    background-color: var(--page-bg);
    color: var(--text-color);
    line-height: 1.6;
    transition: background-color 0.25s, color 0.25s;
 }
 
+h1, h2, h3 {
+   font-family: Georgia, "Times New Roman", serif;
+   line-height: 1.3;
+}
+
+button, input, select, textarea {
+   font-family: inherit;
+}
+
 img {
    max-width: 100%;
-   height: auto;
 }
 
-/* TOP BAR & SPLASH SCREEN */
-
-.top-bar {
-   background-color: var(--page-bg);
-   padding: 8px 32px;
-   display: flex;
-   justify-content: flex-end;
-   align-items: center;
-   border-bottom: 1px solid var(--lavender);
-}
+/* =========================================
+   SPLASH SCREEN
+========================================= */
 
 #splash-screen {
    position: fixed;
    inset: 0;
    z-index: 2000;
-   background-color: var(--surface-bg);
+   background: var(--surface-bg);
    display: flex;
    flex-direction: column;
    justify-content: center;
@@ -73,9 +84,7 @@ img {
 
 .splash-logo {
    width: 115px;
-   height: auto;
    object-fit: contain;
-   background: transparent;
    margin-bottom: 4px;
 }
 
@@ -85,7 +94,6 @@ img {
 }
 
 #splash-screen p {
-   color: var(--text-color);
    font-size: 14px;
 }
 
@@ -108,17 +116,22 @@ img {
    pointer-events: none;
 }
 
-/* HEADER & NAVIGATION */
+/* =========================================
+   HEADER
+========================================= */
 
 header {
    display: flex;
    flex-wrap: wrap;
    align-items: center;
    justify-content: space-between;
-   gap: 16px 24px;
-
-   background-color: var(--surface-bg);
-   padding: 20px 32px;
+   gap: 14px 24px;
+   background: var(--surface-bg);
+   padding: 15px 32px;
+   margin-left: var(--sidebar-width);
+   transition: margin-left 0.3s ease;
+   position: relative;
+   z-index: 1600;
 }
 
 .school-brand {
@@ -128,10 +141,9 @@ header {
 }
 
 .school-logo {
-   width: 115px;
+   width: 100px;
    height: auto;
    object-fit: contain;
-   background: transparent;
 }
 
 .school-info h1 {
@@ -140,50 +152,40 @@ header {
 }
 
 .school-info p {
-   color: var(--text-color);
    font-size: 14px;
 }
 
-nav {
+.header-actions {
    display: flex;
-   flex-wrap: wrap;
-   align-items: center;
-   gap: 12px 18px;
+   flex-direction: column;
+   align-items: flex-end;
+   gap: 9px;
 }
 
-nav ul {
-   display: flex;
-   flex-wrap: wrap;
-   justify-content: center;
-   gap: 8px 16px;
-
-   list-style: none;
-}
-
-nav a {
-   text-decoration: none;
-   color: var(--brand);
-   font-weight: bold;
-   padding: 8px 12px;
+#theme-toggle {
+   padding: 7px 13px;
    border-radius: 6px;
+   font-weight: bold;
+   font-size: 12px;
+   cursor: pointer;
+   background: var(--card-bg);
+   color: var(--brand);
+   border: 1px solid var(--brand);
    transition: 0.3s;
 }
 
-nav a:hover {
-   background-color: var(--brand);
-   color: var(--white);
+#theme-toggle:hover {
+   background: var(--lavender);
 }
 
 .auth-buttons {
    display: flex;
-   align-items: center;
    gap: 8px;
 }
 
 #open-login-btn,
-#open-signup-btn,
-#theme-toggle {
-   padding: 8px 14px;
+#open-signup-btn {
+   padding: 9px 16px;
    border-radius: 6px;
    font-weight: bold;
    font-size: 13px;
@@ -191,50 +193,191 @@ nav a:hover {
    transition: 0.3s;
 }
 
-#open-login-btn,
-#theme-toggle {
-   background-color: var(--card-bg);
+#open-login-btn {
+   background: var(--card-bg);
    color: var(--brand);
    border: 1px solid var(--brand);
 }
 
-#open-login-btn:hover,
-#theme-toggle:hover {
-   background-color: var(--brand);
-   color: var(--white);
+#open-login-btn:hover {
+   background: var(--brand);
+   color: white;
 }
 
 #open-signup-btn {
-   background-color: var(--brand);
-   color: var(--white);
+   background: var(--brand);
+   color: white;
    border: 1px solid var(--brand);
 }
 
 #open-signup-btn:hover {
-   background-color: var(--brand-hover);
+   background: var(--brand-hover);
 }
 
-/* MAIN CONTENT */
+/* =========================================
+   NAVIGATION BUTTON BELOW HEADER
+========================================= */
 
-main {
-   max-width: 1100px;
-   margin: 24px auto;
-   padding: 0 16px;
-}
-
-section {
-   margin-bottom: 55px;
-   scroll-margin-top: 20px;
-}
-
-/*WELCOME SECTION*/
-
-.welcome {
+.navigation-bar {
    display: flex;
    align-items: center;
-   gap: 35px;
+   min-height: 48px;
+   padding: 6px 24px;
+   margin-left: var(--sidebar-width);
+   background: var(--page-bg);
+   border-bottom: 1px solid var(--lavender);
+   transition: margin-left 0.3s ease;
+   position: relative;
+   z-index: 1600;
+}
 
-   background-color: var(--card-bg);
+#sidebar-toggle {
+   background: var(--brand);
+   color: white;
+   border: none;
+   padding: 7px 13px;
+   border-radius: 6px;
+   font-size: 20px;
+   line-height: 1.2;
+   cursor: pointer;
+   transition: 0.25s;
+}
+
+#sidebar-toggle:hover {
+   background: var(--brand-hover);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+   position: fixed;
+   top: 0;
+   left: 0;
+   width: var(--sidebar-width);
+   height: 100vh;
+   background: var(--surface-bg);
+   border-right: 1px solid var(--lavender);
+   padding: 25px 16px;
+   z-index: 1700;
+   overflow-y: auto;
+   transition: transform 0.3s ease;
+}
+
+.sidebar-heading {
+   padding: 10px 12px 22px;
+   border-bottom: 1px solid var(--lavender);
+   margin-bottom: 20px;
+}
+
+.sidebar-heading h2 {
+   color: var(--brand);
+   font-size: 20px;
+}
+
+.sidebar-nav ul {
+   display: flex;
+   flex-direction: column;
+   gap: 10px;
+   list-style: none;
+}
+
+.sidebar-nav a {
+   display: block;
+   padding: 12px 15px;
+   border-radius: 7px;
+   color: var(--brand);
+   font-weight: bold;
+   text-decoration: none;
+   transition: 0.25s;
+}
+
+.sidebar-nav a:hover {
+   background: var(--brand);
+   color: white;
+   padding-left: 22px;
+}
+
+.sidebar-nav a.active-link {
+   background: var(--brand);
+   color: white;
+}
+
+/* HIDE SIDEBAR */
+
+body.sidebar-hidden .sidebar {
+   transform: translateX(-100%);
+}
+
+body.sidebar-hidden header,
+body.sidebar-hidden .navigation-bar,
+body.sidebar-hidden footer {
+   margin-left: 0;
+}
+
+/* =========================================
+   MAIN CONTENT AND PAGE SWITCHING
+========================================= */
+
+main {
+   width: auto;
+   max-width: none;
+   margin: 24px 24px 24px calc(var(--sidebar-width) + 24px);
+   padding: 0 16px;
+   transition: margin 0.3s ease, width 0.3s ease;
+}
+
+body.sidebar-hidden main {
+   width: calc(100% - 40px);
+   max-width: 1100px;
+   margin-left: auto;
+   margin-right: auto;
+}
+
+main > section {
+   display: none;
+   margin-bottom: 40px;
+}
+
+main > section.active-page {
+   display: block;
+   animation: pagePop 0.65s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* Keep the Home layout in two columns */
+
+main > section.active-page.welcome {
+   display: flex;
+}
+
+/* POP-UP ANIMATION */
+
+@keyframes pagePop {
+   0% {
+      opacity: 0;
+      transform: translateY(35px) scale(0.94);
+   }
+
+   65% {
+      opacity: 1;
+      transform: translateY(-5px) scale(1.01);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
+}
+
+/* =========================================
+   HOME / WELCOME
+========================================= */
+
+.welcome {
+   align-items: center;
+   gap: 35px;
+   background: var(--card-bg);
    padding: 35px;
    border-radius: 12px;
 }
@@ -255,7 +398,6 @@ section {
 .welcome-content h2 {
    color: var(--brand);
    font-size: 34px;
-   line-height: 1.2;
    margin-bottom: 16px;
 }
 
@@ -278,8 +420,8 @@ section {
 
 .main-button {
    display: inline-block;
-   background-color: var(--brand);
-   color: var(--white);
+   background: var(--brand);
+   color: white;
    text-decoration: none;
    padding: 11px 22px;
    border: none;
@@ -291,10 +433,12 @@ section {
 }
 
 .main-button:hover {
-   background-color: var(--brand-hover);
+   background: var(--brand-hover);
 }
 
-/*SECTION HEADINGS */
+/* =========================================
+   SECTION HEADINGS
+========================================= */
 
 .section-heading {
    text-align: center;
@@ -308,7 +452,15 @@ section {
    margin-bottom: 10px;
 }
 
-/* WHAT WE AIM TO OFFER*/
+.section-heading h3 {
+   color: var(--brand);
+   font-size: 20px;
+   margin-bottom: 8px;
+}
+
+/* =========================================
+   ABOUT / VALUES
+========================================= */
 
 .values-container {
    display: grid;
@@ -317,11 +469,11 @@ section {
 }
 
 .value-card {
-   background-color: var(--card-bg);
+   background: var(--card-bg);
    padding: 25px;
    border-radius: 10px;
    border-bottom: 4px solid var(--lavender);
-   transition: 0.3s;
+   transition: transform 0.3s;
 }
 
 .value-card:hover {
@@ -334,8 +486,7 @@ section {
    display: flex;
    justify-content: center;
    align-items: center;
-
-   background-color: var(--surface-bg);
+   background: var(--surface-bg);
    color: var(--brand);
    border-radius: 50%;
    font-weight: bold;
@@ -347,7 +498,9 @@ section {
    margin-bottom: 8px;
 }
 
-/*NOTICES & SEARCH */
+/* =========================================
+   NOTICES
+========================================= */
 
 .notice-toolbar {
    max-width: 560px;
@@ -359,9 +512,8 @@ section {
    padding: 12px 14px;
    border: 1px solid var(--input-border);
    border-radius: 6px;
-   background-color: var(--input-bg);
+   background: var(--input-bg);
    color: var(--text-color);
-   font-family: inherit;
    font-size: 14px;
 }
 
@@ -372,7 +524,7 @@ section {
 }
 
 .notice {
-   background-color: var(--card-bg);
+   background: var(--card-bg);
    padding: 24px;
    border-radius: 10px;
    border-left: 5px solid var(--leaf-green);
@@ -380,7 +532,7 @@ section {
 
 .notice-category {
    display: inline-block;
-   background-color: var(--surface-bg);
+   background: var(--surface-bg);
    color: var(--brand);
    padding: 4px 12px;
    border-radius: 20px;
@@ -407,10 +559,12 @@ section {
    padding: 20px;
 }
 
-/* UPCOMING EVENTS */
+/* =========================================
+   EVENTS
+========================================= */
 
 .events-section {
-   background-color: var(--card-bg);
+   background: var(--card-bg);
    padding: 30px;
    border-radius: 12px;
 }
@@ -426,8 +580,8 @@ table {
 }
 
 th {
-   background-color: var(--brand);
-   color: var(--white);
+   background: var(--brand);
+   color: white;
    text-align: left;
 }
 
@@ -437,13 +591,15 @@ th, td {
 }
 
 tbody tr:hover {
-   background-color: var(--page-bg);
+   background: var(--page-bg);
 }
 
-/* POST FORM & MODALS */
+/* =========================================
+   POST FORM
+========================================= */
 
 .post-section {
-   background-color: var(--card-bg);
+   background: var(--card-bg);
    padding: 30px;
    border-radius: 12px;
 }
@@ -453,8 +609,7 @@ tbody tr:hover {
    margin: auto;
 }
 
-.notice-form label,
-.modal-content label {
+.notice-form label {
    display: block;
    font-weight: bold;
    margin: 14px 0 6px;
@@ -462,15 +617,13 @@ tbody tr:hover {
 
 .notice-form input,
 .notice-form select,
-.notice-form textarea,
-.modal-content input {
+.notice-form textarea {
    width: 100%;
    padding: 12px;
    border: 1px solid var(--input-border);
    border-radius: 6px;
-   background-color: var(--input-bg);
+   background: var(--input-bg);
    color: var(--text-color);
-   font-family: inherit;
    font-size: 14px;
 }
 
@@ -483,32 +636,38 @@ tbody tr:hover {
    padding: 12px 24px;
    border: none;
    border-radius: 6px;
-
-   background-color: var(--brand);
-   color: var(--white);
+   background: var(--brand);
+   color: white;
    font-weight: bold;
    cursor: pointer;
 }
 
 .notice-form button:hover {
-   background-color: var(--brand-hover);
+   background: var(--brand-hover);
 }
 
 .form-message {
-   margin-top: 12px;
-   font-size: 14px;
-   color: #DC2626;
+   margin-top: 8px;
+   font-size: 13px;
 }
+
+/* =========================================
+   LOGIN / SIGNUP MODALS
+========================================= */
 
 .modal {
    display: none;
    position: fixed;
    z-index: 1500;
-   inset: 0;
-   background-color: rgba(0, 0, 0, 0.55);
+   top: var(--modal-top);
+   right: 0;
+   bottom: var(--modal-bottom);
+   left: 0;
+   background: var(--light-lavender);
    justify-content: center;
    align-items: center;
-   padding: 20px;
+   padding: 10px 16px;
+   overflow: hidden;
 }
 
 .modal.show {
@@ -516,58 +675,143 @@ tbody tr:hover {
 }
 
 .modal-content {
-   background-color: var(--card-bg);
+   background: var(--card-bg);
    width: 100%;
-   max-width: 400px;
-   padding: 26px;
+   max-width: 420px;
+   max-height: 100%;
+   overflow: hidden;
+   padding: 18px 24px;
    border-radius: 12px;
    text-align: center;
    color: var(--text-color);
+   box-shadow: 0 8px 30px rgba(37, 37, 168, 0.12);
+   animation: modalPop 0.4s ease both;
+}
+
+@keyframes modalPop {
+   from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.94);
+   }
+
+   to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+   }
 }
 
 .modal-content h2 {
    color: var(--brand);
-   margin-bottom: 6px;
+   margin-bottom: 4px;
+   font-size: 25px;
+}
+
+.modal-content > p:not(.form-message) {
+   font-size: 13px;
+   margin-bottom: 8px;
 }
 
 .modal-content form {
    text-align: left;
 }
 
+.modal-content label {
+   display: block;
+   font-weight: bold;
+   font-size: 13px;
+   margin: 7px 0 3px;
+}
+
+.modal-content input {
+   width: 100%;
+   padding: 8px 10px;
+   border: 1px solid var(--input-border);
+   border-radius: 6px;
+   background: var(--input-bg);
+   color: var(--text-color);
+   font-size: 13px;
+}
+
 .modal-content form button {
    width: 100%;
-   margin-top: 18px;
+   margin-top: 12px;
+   padding: 9px 16px;
+}
+
+.modal-content .form-message {
+   margin-top: 6px;
+   font-size: 12px;
 }
 
 .back-home-btn {
    width: 100%;
-   margin-top: 12px;
-   padding: 10px 16px;
-   border-radius: 6px;
+   margin-top: 8px;
+   padding: 8px 12px;
    border: 1px solid var(--brand);
-   background-color: transparent;
+   border-radius: 6px;
+   background: transparent;
    color: var(--brand);
-   font-size: 14px;
+   font-size: 13px;
    font-weight: bold;
    cursor: pointer;
 }
 
 .back-home-btn:hover {
-   background-color: var(--surface-bg);
+   background: var(--surface-bg);
 }
 
 .welcome-modal-content .main-button {
    width: 100%;
-   margin-top: 16px;
+   margin-top: 10px;
 }
 
-/* FOOTER*/
+/* KEEP HEADER, NAVIGATION AND FOOTER VISIBLE */
+
+body.modal-open main,
+body.modal-open .sidebar {
+   visibility: hidden;
+}
+
+body.modal-open header {
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   margin-left: 0;
+   z-index: 1600;
+}
+
+body.modal-open .navigation-bar {
+   position: fixed;
+   top: var(--navigation-top);
+   left: 0;
+   right: 0;
+   margin-left: 0;
+   z-index: 1600;
+}
+
+body.modal-open footer {
+   position: fixed;
+   bottom: 0;
+   left: 0;
+   right: 0;
+   margin-left: 0;
+   z-index: 1600;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
 
 footer {
-   background-color: var(--surface-bg);
+   background: var(--surface-bg);
    color: var(--text-color);
    text-align: center;
-   padding: 28px 16px;
+   padding: 22px 16px;
+   margin-left: var(--sidebar-width);
+   transition: margin-left 0.3s ease;
+   position: relative;
+   z-index: 1600;
 }
 
 footer h3 {
@@ -575,12 +819,18 @@ footer h3 {
    margin-bottom: 5px;
 }
 
-.copyright {
-   margin-top: 12px;
-   font-size: 13px;
+footer p {
+   font-size: 14px;
 }
 
-/*DARK MODE */
+.copyright {
+   margin-top: 8px;
+   font-size: 12px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
 
 body.dark-mode {
    --brand: #93C5FD;
@@ -598,95 +848,345 @@ body.dark-mode {
 body.dark-mode .main-button,
 body.dark-mode .notice-form button,
 body.dark-mode #open-signup-btn,
-body.dark-mode nav a:hover,
-body.dark-mode th {
+body.dark-mode .sidebar-nav a:hover,
+body.dark-mode .sidebar-nav a.active-link,
+body.dark-mode th,
+body.dark-mode #sidebar-toggle {
    color: #131722;
 }
 
-/* TABLET RESPONSIVE */
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 960px) {
-
    header {
-       justify-content: center;
-       text-align: center;
+      justify-content: center;
+      text-align: center;
    }
 
    .school-brand {
-       justify-content: center;
+      justify-content: center;
    }
 
-   nav {
-       justify-content: center;
+   .header-actions {
+      align-items: center;
    }
 
    .values-container {
-       grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, 1fr);
    }
-
 }
 
-
-
 @media (max-width: 600px) {
-
-   .top-bar {
-       padding: 8px 12px;
-   }
-
    header {
-       padding: 18px 12px;
+      padding: 12px;
+      gap: 10px;
    }
 
    .school-logo {
-       width: 85px;
+      width: 75px;
    }
 
    .school-info h1 {
-       font-size: 21px;
+      font-size: 21px;
    }
 
-   nav ul {
-       gap: 8px;
+   .school-brand {
+      justify-content: center;
+      gap: 10px;
    }
 
-   nav a {
-       font-size: 13px;
-       padding: 7px 9px;
+   .header-actions {
+      width: 100%;
+      align-items: center;
+      gap: 7px;
+   }
+
+   .auth-buttons {
+      justify-content: center;
+   }
+
+   .navigation-bar {
+      padding: 6px 12px;
+   }
+
+   .sidebar {
+      width: 200px;
+   }
+
+   main {
+      margin-right: 12px;
+      margin-left: calc(var(--sidebar-width) + 12px);
+      padding: 0 5px;
+   }
+
+   body.sidebar-hidden main {
+      width: calc(100% - 24px);
+      margin-left: auto;
+      margin-right: auto;
+   }
+
+   main > section.active-page.welcome {
+      display: flex;
+      flex-direction: column;
    }
 
    .welcome {
-       flex-direction: column;
-       padding: 22px;
+      gap: 20px;
+      padding: 22px;
    }
 
    .welcome-content h2 {
-       font-size: 27px;
+      font-size: 27px;
    }
 
    .welcome-image {
-       width: 100%;
+      width: 100%;
    }
 
    .values-container,
    .notice-container {
-       grid-template-columns: 1fr;
+      grid-template-columns: 1fr;
    }
 
    .section-heading h2 {
-       font-size: 23px;
+      font-size: 23px;
+   }
+
+   .section-heading h3 {
+      font-size: 18px;
    }
 
    .events-section,
    .post-section {
-       padding: 20px;
+      padding: 20px;
    }
 
    th, td {
-       padding: 10px;
-       font-size: 13px;
+      padding: 10px;
+      font-size: 13px;
    }
 
+   .modal {
+      padding: 8px;
+   }
+
+   .modal-content {
+      padding: 14px 18px;
+   }
+
+   .modal-content h2 {
+      font-size: 22px;
+   }
+
+   .modal-content label {
+      margin-top: 5px;
+   }
+
+   .modal-content input {
+      padding: 7px 9px;
+   }
 }
 
+/* SHORT SCREEN HEIGHTS */
 
+@media (max-height: 720px) {
+   header {
+      padding-top: 9px;
+      padding-bottom: 9px;
+   }
+
+   .school-logo {
+      width: 70px;
+   }
+
+   .school-info h1 {
+      font-size: 22px;
+   }
+
+   .navigation-bar {
+      min-height: 40px;
+      padding-top: 4px;
+      padding-bottom: 4px;
+   }
+
+   footer {
+      padding-top: 10px;
+      padding-bottom: 10px;
+   }
+
+   footer h3 {
+      font-size: 17px;
+   }
+
+   footer p {
+      font-size: 12px;
+   }
+
+   .copyright {
+      margin-top: 3px;
+   }
+
+   .modal-content {
+      padding: 12px 18px;
+   }
+
+   .modal-content h2 {
+      font-size: 21px;
+   }
+
+   .modal-content > p:not(.form-message) {
+      margin-bottom: 4px;
+   }
+
+   .modal-content label {
+      margin-top: 4px;
+   }
+
+   .modal-content input {
+      padding: 6px 9px;
+   }
+
+   .modal-content form button {
+      margin-top: 8px;
+      padding: 7px 12px;
+   }
+
+   .back-home-btn {
+      margin-top: 6px;
+      padding: 6px 10px;
+   }
+}
+
+@media (max-width: 600px) and (max-height: 720px) {
+   header {
+      padding: 8px 10px;
+   }
+
+   .school-logo {
+      width: 55px;
+   }
+
+   .school-info h1 {
+      font-size: 18px;
+   }
+
+   .school-info p {
+      font-size: 12px;
+   }
+
+   .header-actions {
+      gap: 5px;
+   }
+
+   #theme-toggle,
+   #open-login-btn,
+   #open-signup-btn {
+      padding: 6px 10px;
+   }
+
+   .navigation-bar {
+      min-height: 36px;
+   }
+}
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+   *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+   }
+}
+/* BIGGER HEADER */
+
+header {
+    padding: 16px 30px;
+    min-height: 110px;
+}
+
+.school-logo {
+    width: 95px;
+}
+
+.school-brand {
+    gap: 18px;
+}
+
+.school-info h1 {
+    font-size: 26px;
+}
+
+.school-info p {
+    font-size: 14px;
+}
+/* LOGIN AND SIGNUP MODALS - VERTICAL SCROLLING */
+#login-modal,
+#signup-modal {
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 25px 15px;
+    box-sizing: border-box;
+}
+
+#login-modal .modal-content,
+#signup-modal .modal-content {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    margin: 0 auto;
+    padding: 25px 30px;
+    box-sizing: border-box;
+}
+
+/* FORM SPACING */
+#login-form,
+#signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#login-form input,
+#signup-form input {
+    width: 100%;
+    padding: 12px 14px;
+    box-sizing: border-box;
+}
+
+/* BACK TO HOME BUTTON */
+#login-modal [data-back-home],
+#signup-modal [data-back-home] {
+    display: block;
+    margin: 18px auto 5px;
+}
+/* FIX DARK MODE BACKGROUND FOR LOGIN AND SIGNUP */
+body.dark-mode {
+    --light-lavender: #131722;
+    --lavender: #263449;
+    --soft-blue: #202D43;
+    --page-bg: #131722;
+}
+
+body.dark-mode .modal,
+body.dark-mode #login-modal,
+body.dark-mode #signup-modal {
+    background-color: #131722;
+}
+
+/* Keep modal cards dark */
+body.dark-mode .modal-content {
+    background-color: #1E2433;
+    color: #F1F5F9;
+}
+
+/* Keep form labels readable */
+body.dark-mode .modal-content label {
+    color: #F1F5F9;
+}

@@ -1,3 +1,4 @@
+
 export const initialNotices = [
   {
     id: 1,
@@ -28,5 +29,3 @@ export const initialNotices = [
     message: "Our school Christmas party will take place on December 17, 2026. Class advisers and student officers will share specific reminders on attire, exchange gifts, and classroom program schedules so everyone can enjoy a safe, cheerful, and memorable celebration together."
   }
 ];
-
-

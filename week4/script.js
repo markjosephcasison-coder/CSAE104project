@@ -1,24 +1,124 @@
+
 import { initialNotices } from "./notices.js";
 
-/* SPLASH SCREEN */
+/* =========================================
+   SPLASH SCREEN
+========================================= */
+
 const splashScreen = document.getElementById("splash-screen");
 
 window.addEventListener("load", () => {
    if (!splashScreen) return;
+
    setTimeout(() => {
       splashScreen.classList.add("hide");
+
       setTimeout(() => {
          splashScreen.style.display = "none";
       }, 350);
    }, 1800);
 });
 
-/* DARK / LIGHT MODE */
+/* =========================================
+   SIDEBAR HIDE AND SHOW
+========================================= */
+
+const sidebarToggle = document.getElementById("sidebar-toggle");
+
+sidebarToggle.addEventListener("click", () => {
+   const isHidden = document.body.classList.toggle("sidebar-hidden");
+
+   sidebarToggle.textContent = isHidden ? "☰" : "✕";
+   sidebarToggle.setAttribute("aria-expanded", String(!isHidden));
+   sidebarToggle.setAttribute(
+      "aria-label",
+      isHidden ? "Show navigation" : "Hide navigation"
+   );
+});
+
+/* =========================================
+   PAGE NAVIGATION WITH POP-UP EFFECT
+========================================= */
+
+const pageSections = document.querySelectorAll("main > section");
+const navigationLinks = document.querySelectorAll(".sidebar-nav a");
+
+const showPage = (pageId) => {
+   const selectedPage = document.getElementById(pageId);
+
+   if (!selectedPage || !selectedPage.matches("main > section")) {
+      return;
+   }
+
+   // Hide all sections
+   pageSections.forEach((section) => {
+      section.classList.remove("active-page");
+   });
+
+   // Remove previous active navigation style
+   navigationLinks.forEach((link) => {
+      link.classList.remove("active-link");
+   });
+
+   // Restart the pop-up animation
+   void selectedPage.offsetWidth;
+
+   // Show selected section only
+   selectedPage.classList.add("active-page");
+
+   // Highlight selected navigation link
+   const activeLink = document.querySelector(
+      `.sidebar-nav a[href="#${pageId}"]`
+   );
+
+   if (activeLink) {
+      activeLink.classList.add("active-link");
+   }
+
+   // Update URL without anchor scrolling
+   history.replaceState(null, "", `#${pageId}`);
+
+   // Move page to the top
+   window.scrollTo(0, 0);
+};
+
+/* SHOW HOME WHEN WEBSITE OPENS */
+
+showPage("home");
+
+/* SIDEBAR LINKS */
+
+navigationLinks.forEach((link) => {
+   link.addEventListener("click", (event) => {
+      event.preventDefault();
+
+      const pageId = link.getAttribute("href").substring(1);
+      showPage(pageId);
+   });
+});
+
+/* DISCOVER MORE BUTTON */
+
+document.querySelectorAll('a[href="#about"]').forEach((link) => {
+   if (!link.closest(".sidebar-nav")) {
+      link.addEventListener("click", (event) => {
+         event.preventDefault();
+         showPage("about");
+      });
+   }
+});
+
+/* =========================================
+   DARK / LIGHT MODE
+========================================= */
+
 const themeToggle = document.getElementById("theme-toggle");
 
 const applyTheme = (isDark) => {
    document.body.classList.toggle("dark-mode", isDark);
+
    themeToggle.textContent = isDark ? "Light Mode" : "Dark Mode";
+
    localStorage.setItem("bailTheme", isDark ? "dark" : "light");
 };
 
@@ -30,60 +130,139 @@ themeToggle.addEventListener("click", () => {
    applyTheme(!document.body.classList.contains("dark-mode"));
 });
 
-/* LOG IN, SIGN UP & WELCOME MODALS */
+/* =========================================
+   LOG IN, SIGN UP & WELCOME MODALS
+========================================= */
+
 const loginModal = document.getElementById("login-modal");
 const signupModal = document.getElementById("signup-modal");
 const welcomeModal = document.getElementById("welcome-modal");
 
 const openLoginBtn = document.getElementById("open-login-btn");
 const openSignupBtn = document.getElementById("open-signup-btn");
+
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
+
 const loginMessage = document.getElementById("login-message");
 const signupMessage = document.getElementById("signup-message");
+
 const welcomeHeading = document.getElementById("welcome-heading");
 const logoutButton = document.getElementById("logout-button");
+
 const backHomeButtons = document.querySelectorAll("[data-back-home]");
 
-const getUsers = () => JSON.parse(localStorage.getItem("bailUsers")) || [];
+const navigationBar = document.querySelector(".navigation-bar");
+
+const getUsers = () => {
+   return JSON.parse(localStorage.getItem("bailUsers")) || [];
+};
+
+/* CLOSE ALL MODALS */
 
 const closeAllModals = () => {
    loginModal.classList.remove("show");
    signupModal.classList.remove("show");
    welcomeModal.classList.remove("show");
+
+   document.body.classList.remove("modal-open");
+
+   document.documentElement.style.removeProperty("--modal-top");
+   document.documentElement.style.removeProperty("--modal-bottom");
+   document.documentElement.style.removeProperty("--navigation-top");
 };
 
-openLoginBtn.addEventListener("click", () => {
+/* UPDATE MODAL POSITION */
+
+const updateModalPosition = () => {
+   const header = document.querySelector("header");
+   const footer = document.querySelector("footer");
+
+   const headerBottom = header.getBoundingClientRect().bottom;
+   const navigationHeight = navigationBar.offsetHeight;
+   const footerHeight = footer.offsetHeight;
+
+   document.documentElement.style.setProperty(
+      "--navigation-top",
+      `${headerBottom}px`
+   );
+
+   document.documentElement.style.setProperty(
+      "--modal-top",
+      `${headerBottom + navigationHeight}px`
+   );
+
+   document.documentElement.style.setProperty(
+      "--modal-bottom",
+      `${footerHeight}px`
+   );
+};
+
+/* OPEN A MODAL */
+
+const openModal = (modal) => {
    closeAllModals();
-   loginMessage.textContent = "";
-   loginModal.classList.add("show");
+
+   document.body.classList.add("modal-open");
+
+   updateModalPosition();
+
+   modal.classList.add("show");
+};
+
+/* UPDATE MODAL POSITION WHEN RESIZING */
+
+window.addEventListener("resize", () => {
+   if (!document.body.classList.contains("modal-open")) return;
+
+   updateModalPosition();
 });
+
+/* OPEN LOGIN */
+
+openLoginBtn.addEventListener("click", () => {
+   loginMessage.textContent = "";
+   openModal(loginModal);
+});
+
+/* OPEN SIGNUP */
 
 openSignupBtn.addEventListener("click", () => {
-   closeAllModals();
    signupMessage.textContent = "";
-   signupModal.classList.add("show");
+   openModal(signupModal);
 });
 
-backHomeButtons.forEach((btn) => {
-   btn.addEventListener("click", () => {
+/* BACK TO HOME BUTTONS */
+
+backHomeButtons.forEach((button) => {
+   button.addEventListener("click", () => {
       closeAllModals();
-      window.location.hash = "#home";
+      showPage("home");
    });
 });
 
+/* =========================================
+   SIGN UP FORM
+========================================= */
+
 signupForm.addEventListener("submit", (event) => {
    event.preventDefault();
+
    signupMessage.textContent = "";
 
    const name = document.getElementById("signup-name").value.trim();
-   const email = document.getElementById("signup-email").value.trim().toLowerCase();
+
+   const email = document.getElementById("signup-email")
+      .value.trim().toLowerCase();
+
    const password = document.getElementById("signup-password").value;
+
    const confirm = document.getElementById("signup-confirm").value;
 
    if (password.length < 8) {
       signupMessage.style.color = "#DC2626";
-      signupMessage.textContent = "Password must be at least 8 characters.";
+      signupMessage.textContent =
+         "Password must be at least 8 characters.";
       return;
    }
 
@@ -94,71 +273,112 @@ signupForm.addEventListener("submit", (event) => {
    }
 
    const users = getUsers();
-   if (users.some((u) => u.email === email)) {
+
+   if (users.some((user) => user.email === email)) {
       signupMessage.style.color = "#DC2626";
-      signupMessage.textContent = "This email is already registered.";
+      signupMessage.textContent =
+         "This email is already registered.";
       return;
    }
 
-   users.push({ name, email, password });
+   users.push({
+      name,
+      email,
+      password
+   });
+
    localStorage.setItem("bailUsers", JSON.stringify(users));
 
    signupForm.reset();
+
    signupMessage.style.color = "#16A34A";
-   signupMessage.textContent = "Account created! You can now log in.";
+   signupMessage.textContent =
+      "Account created! You can now log in.";
 });
+
+/* =========================================
+   LOGIN FORM
+========================================= */
 
 loginForm.addEventListener("submit", (event) => {
    event.preventDefault();
+
    loginMessage.textContent = "";
 
-   const email = document.getElementById("login-email").value.trim().toLowerCase();
+   const email = document.getElementById("login-email")
+      .value.trim().toLowerCase();
+
    const password = document.getElementById("login-password").value;
 
    const user = getUsers().find(
-      (u) => u.email === email && u.password === password
+      (item) => item.email === email && item.password === password
    );
 
    if (user) {
-      closeAllModals();
-      welcomeHeading.textContent = `Welcome, ${user.name}!`;
-      welcomeModal.classList.add("show");
       loginForm.reset();
+
+      welcomeHeading.textContent = `Welcome, ${user.name}!`;
+
+      openModal(welcomeModal);
    } else {
       loginMessage.style.color = "#DC2626";
       loginMessage.textContent = "Wrong email or password.";
    }
 });
 
+/* LOGOUT */
+
 logoutButton.addEventListener("click", () => {
    closeAllModals();
+   showPage("home");
 });
 
-/* NOTICES: RENDER, CONSISTENT MULTI-KEYWORD SEARCH & LOCALSTORAGE */
+/* =========================================
+   NOTICES: RENDER, SEARCH & LOCALSTORAGE
+========================================= */
+
 const STORAGE_KEY = "bailNotices";
 const SEED_VERSION = "v3-events-updated";
 const SEED_VERSION_KEY = "bailNoticesSeedVersion";
+
 const noticeList = document.getElementById("notice-list");
 const noticeSearch = document.getElementById("notice-search");
 const noticeForm = document.getElementById("notice-form");
 const postMessage = document.getElementById("post-message");
+
+/* LOAD NOTICES */
 
 const loadNotices = () => {
    const saved = localStorage.getItem(STORAGE_KEY);
    const savedVersion = localStorage.getItem(SEED_VERSION_KEY);
 
    if (!saved) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialNotices));
+      localStorage.setItem(
+         STORAGE_KEY,
+         JSON.stringify(initialNotices)
+      );
+
       localStorage.setItem(SEED_VERSION_KEY, SEED_VERSION);
+
       return [...initialNotices];
    }
 
    if (savedVersion !== SEED_VERSION) {
       const parsedSaved = JSON.parse(saved);
-      const customNotices = parsedSaved.filter((item) => item.isCustom);
+
+      const customNotices = parsedSaved.filter(
+         (item) => item.isCustom
+      );
+
       const merged = [...customNotices, ...initialNotices];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+
+      localStorage.setItem(
+         STORAGE_KEY,
+         JSON.stringify(merged)
+      );
+
       localStorage.setItem(SEED_VERSION_KEY, SEED_VERSION);
+
       return merged;
    }
 
@@ -167,15 +387,20 @@ const loadNotices = () => {
 
 let noticesData = loadNotices();
 
+/* SAVE NOTICES */
+
 const saveNotices = (items) => {
    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
 };
+
+/* DISPLAY NOTICES */
 
 const renderNotices = (items) => {
    noticeList.innerHTML = "";
 
    if (items.length === 0) {
-      noticeList.innerHTML = `<p class="empty-notices">No matching notices found.</p>`;
+      noticeList.innerHTML =
+         `<p class="empty-notices">No matching notices found.</p>`;
       return;
    }
 
@@ -202,8 +427,11 @@ const renderNotices = (items) => {
    });
 };
 
+/* MULTI-KEYWORD SEARCH */
+
 const filterByKeywords = () => {
    const rawQuery = noticeSearch.value.trim().toLowerCase();
+
    const keywords = rawQuery.split(/[\s,]+/).filter(Boolean);
 
    if (keywords.length === 0) {
@@ -211,17 +439,29 @@ const filterByKeywords = () => {
       return;
    }
 
-   const filtered = noticesData.filter((n) => {
-      const combinedText = `${n.title} ${n.category} ${n.date} ${n.message}`.toLowerCase();
-      return keywords.some((kw) => combinedText.includes(kw));
+   const filtered = noticesData.filter((notice) => {
+      const combinedText =
+         `${notice.title} ${notice.category} ${notice.date} ${notice.message}`.toLowerCase();
+
+      return keywords.some((keyword) =>
+         combinedText.includes(keyword)
+      );
    });
 
    renderNotices(filtered);
 };
 
+/* INITIAL DISPLAY */
+
 renderNotices(noticesData);
 
+/* SEARCH EVENT */
+
 noticeSearch.addEventListener("input", filterByKeywords);
+
+/* =========================================
+   SUBMIT NEW NOTICE
+========================================= */
 
 noticeForm.addEventListener("submit", (event) => {
    event.preventDefault();
@@ -241,12 +481,14 @@ noticeForm.addEventListener("submit", (event) => {
    };
 
    noticesData = [newNotice, ...noticesData];
+
    saveNotices(noticesData);
+
    filterByKeywords();
+
    noticeForm.reset();
 
    postMessage.style.color = "#16A34A";
-   postMessage.textContent = "Your notice has been submitted and saved.";
+   postMessage.textContent =
+      "Your notice has been submitted and saved.";
 });
-
-
