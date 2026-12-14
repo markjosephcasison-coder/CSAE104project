@@ -32,7 +32,9 @@
    GENERAL
 ========================================= */
 
-* {
+*,
+*::before,
+*::after {
    box-sizing: border-box;
    margin: 0;
    padding: 0;
@@ -43,6 +45,9 @@ html {
 }
 
 body {
+   min-height: 100vh;
+   display: flex;
+   flex-direction: column;
    font-family: "Trebuchet MS", Arial, sans-serif;
    background-color: var(--page-bg);
    color: var(--text-color);
@@ -421,6 +426,7 @@ body.sidebar-hidden footer {
 ========================================= */
 
 main {
+   flex: 1;
    width: auto;
    max-width: none;
    margin: 24px 24px 24px calc(var(--sidebar-width) + 24px);
@@ -966,6 +972,8 @@ body.modal-open footer {
 ========================================= */
 
 footer {
+   margin-top: auto;
+   flex-shrink: 0;
    background: var(--surface-bg);
    color: var(--text-color);
    text-align: center;
@@ -1264,6 +1272,7 @@ body.dark-mode #sidebar-toggle {
       transition-duration: 0.01ms !important;
    }
 }
+
 /* BIGGER HEADER */
 
 header {
@@ -1286,6 +1295,7 @@ header {
 .school-info p {
     font-size: 14px;
 }
+
 /* LOGIN AND SIGNUP MODALS - VERTICAL SCROLLING */
 #login-modal,
 #signup-modal {
@@ -1328,6 +1338,7 @@ header {
     display: block;
     margin: 18px auto 5px;
 }
+
 /* FIX DARK MODE BACKGROUND FOR LOGIN AND SIGNUP */
 body.dark-mode {
     --light-lavender: #131722;
