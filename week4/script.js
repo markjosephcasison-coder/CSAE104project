@@ -1,4 +1,3 @@
-
 import { initialNotices } from "./notices.js";
 
 /* =========================================
@@ -42,8 +41,31 @@ sidebarToggle.addEventListener("click", () => {
 
 const pageSections = document.querySelectorAll("main > section");
 const navigationLinks = document.querySelectorAll(".sidebar-nav a");
+const viewModeBadge = document.getElementById("view-mode-badge");
+
+let isAuthenticated = false;
+let isViewOnlyMode = false;
+
+const setViewOnlyMode = (viewOnly) => {
+   isViewOnlyMode = viewOnly;
+   if (viewModeBadge) {
+      viewModeBadge.hidden = !viewOnly;
+   }
+
+   navigationLinks.forEach((link) => {
+      const targetId = link.getAttribute("href").substring(1);
+      if (link.parentElement) {
+         link.parentElement.style.display =
+            viewOnly && targetId !== "notices" ? "none" : "";
+      }
+   });
+};
 
 const showPage = (pageId) => {
+   if (isViewOnlyMode && pageId !== "notices") {
+      pageId = "notices";
+   }
+
    const selectedPage = document.getElementById(pageId);
 
    if (!selectedPage || !selectedPage.matches("main > section")) {
@@ -82,7 +104,7 @@ const showPage = (pageId) => {
    window.scrollTo(0, 0);
 };
 
-/* SHOW HOME WHEN WEBSITE OPENS */
+/* SHOW HOME BY DEFAULT (SHOWN AFTER GATE OR LOGIN) */
 
 showPage("home");
 
@@ -93,6 +115,9 @@ navigationLinks.forEach((link) => {
       event.preventDefault();
 
       const pageId = link.getAttribute("href").substring(1);
+      if (isViewOnlyMode && pageId !== "notices") {
+         return;
+      }
       showPage(pageId);
    });
 });
@@ -103,6 +128,7 @@ document.querySelectorAll('a[href="#about"]').forEach((link) => {
    if (!link.closest(".sidebar-nav")) {
       link.addEventListener("click", (event) => {
          event.preventDefault();
+         if (isViewOnlyMode) return;
          showPage("about");
       });
    }
@@ -140,6 +166,9 @@ const welcomeModal = document.getElementById("welcome-modal");
 
 const openLoginBtn = document.getElementById("open-login-btn");
 const openSignupBtn = document.getElementById("open-signup-btn");
+const gateLoginBtn = document.getElementById("gate-login-btn");
+const gateSignupBtn = document.getElementById("gate-signup-btn");
+const viewNoticesOnlyBtn = document.getElementById("view-notices-only-btn");
 
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
@@ -218,6 +247,31 @@ window.addEventListener("resize", () => {
    updateModalPosition();
 });
 
+/* GATE ACTIONS */
+
+if (gateLoginBtn) {
+   gateLoginBtn.addEventListener("click", () => {
+      loginMessage.textContent = "";
+      openModal(loginModal);
+   });
+}
+
+if (gateSignupBtn) {
+   gateSignupBtn.addEventListener("click", () => {
+      signupMessage.textContent = "";
+      openModal(signupModal);
+   });
+}
+
+if (viewNoticesOnlyBtn) {
+   viewNoticesOnlyBtn.addEventListener("click", () => {
+      isAuthenticated = false;
+      setViewOnlyMode(true);
+      document.body.classList.add("gate-dismissed");
+      showPage("notices");
+   });
+}
+
 /* OPEN LOGIN */
 
 openLoginBtn.addEventListener("click", () => {
@@ -237,7 +291,15 @@ openSignupBtn.addEventListener("click", () => {
 backHomeButtons.forEach((button) => {
    button.addEventListener("click", () => {
       closeAllModals();
-      showPage("home");
+      if (isAuthenticated) {
+         document.body.classList.add("gate-dismissed");
+         showPage("home");
+      } else if (isViewOnlyMode) {
+         document.body.classList.add("gate-dismissed");
+         showPage("notices");
+      } else {
+         document.body.classList.remove("gate-dismissed");
+      }
    });
 });
 
@@ -310,19 +372,27 @@ loginForm.addEventListener("submit", (event) => {
 
    const password = document.getElementById("login-password").value;
 
-   const user = getUsers().find(
-      (item) => item.email === email && item.password === password
-   );
+   const isAdmin = email === "admin" && password === "123";
+
+   const user = isAdmin
+      ? { name: "Admin" }
+      : getUsers().find(
+           (item) => item.email === email && item.password === password
+        );
 
    if (user) {
       loginForm.reset();
+      isAuthenticated = true;
+      setViewOnlyMode(false);
+      document.body.classList.add("gate-dismissed");
+      showPage("home");
 
       welcomeHeading.textContent = `Welcome, ${user.name}!`;
 
       openModal(welcomeModal);
    } else {
       loginMessage.style.color = "#DC2626";
-      loginMessage.textContent = "Wrong email or password.";
+      loginMessage.textContent = "Wrong username/email or password.";
    }
 });
 
@@ -330,6 +400,9 @@ loginForm.addEventListener("submit", (event) => {
 
 logoutButton.addEventListener("click", () => {
    closeAllModals();
+   isAuthenticated = false;
+   setViewOnlyMode(false);
+   document.body.classList.remove("gate-dismissed");
    showPage("home");
 });
 
@@ -465,6 +538,12 @@ noticeSearch.addEventListener("input", filterByKeywords);
 
 noticeForm.addEventListener("submit", (event) => {
    event.preventDefault();
+
+   if (isViewOnlyMode || !isAuthenticated) {
+      postMessage.style.color = "#DC2626";
+      postMessage.textContent = "Please log in to post notices.";
+      return;
+   }
 
    const title = document.getElementById("title").value.trim();
    const category = document.getElementById("category").value;

@@ -1,4 +1,3 @@
-
 export const initialNotices = [
   {
     id: 1,
@@ -20,12 +19,5 @@ export const initialNotices = [
     title: "Boy Scout and Girl Scout Camping Announcement",
     date: "December 10 - December 12, 2026 | Assembly 9:00 AM (Dec 10)",
     message: "School updates for students participating in the Boy Scout and Girl Scout camping from December 10 to December 12: all participating scouts must already be packed with their complete camping gear, uniform, and personal necessities, and we will meet at our school covered court at 9:00 AM on December 10 for final checking and departure."
-  },
-  {
-    id: 4,
-    category: "Event",
-    title: "School Christmas Party",
-    date: "December 17, 2026",
-    message: "Our school Christmas party will take place on December 17, 2026. Class advisers and student officers will share specific reminders on attire, exchange gifts, and classroom program schedules so everyone can enjoy a safe, cheerful, and memorable celebration together."
   }
 ];

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,24 @@
       <p>Santo Tomas, La Union</p>
       <div class="loader"></div>
    </div>
+
+   <!-- SCHOOL NOTICES BOARD GATE (AFTER SPLASH SCREEN) -->
+   <section id="notices-board-gate" class="board-gate" aria-label="School Notices Board Entry">
+      <div class="board-gate-card">
+         <p class="welcome-label">BAIL ELEMENTARY SCHOOL</p>
+         <h2>School Notices Board</h2>
+         <p class="board-gate-subtitle">Be updated on what is happening to our school</p>
+
+         <div class="board-gate-actions">
+            <button id="gate-login-btn" type="button" class="main-button">Log In</button>
+            <button id="gate-signup-btn" type="button" class="secondary-gate-btn">Sign Up</button>
+         </div>
+
+         <button id="view-notices-only-btn" type="button" class="view-only-btn">
+            Just Look at the Notices
+         </button>
+      </div>
+   </section>
 
    <!-- HEADER -->
    <header>
@@ -41,6 +58,7 @@
    <div class="navigation-bar">
       <button id="sidebar-toggle" type="button"
          aria-label="Hide navigation" aria-expanded="true">☰</button>
+      <span id="view-mode-badge" class="view-mode-badge" hidden>Guest Mode (Notices Only)</span>
    </div>
 
    <!-- SIDEBAR -->
@@ -221,8 +239,8 @@
          <p>Welcome back to Bail Elementary School.</p>
 
          <form id="login-form">
-            <label for="login-email">Email Address</label>
-            <input type="email" id="login-email" placeholder="Enter your email" required>
+            <label for="login-email">Username or Email Address</label>
+            <input type="text" id="login-email" placeholder="Enter admin or your email" required>
 
             <label for="login-password">Password</label>
             <input type="password" id="login-password" placeholder="Enter your password" required>
