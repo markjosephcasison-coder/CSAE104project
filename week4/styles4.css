@@ -275,8 +275,14 @@ header {
    gap: 8px;
 }
 
+.auth-buttons[hidden],
+.header-logout-btn[hidden] {
+   display: none;
+}
+
 #open-login-btn,
-#open-signup-btn {
+#open-signup-btn,
+.header-logout-btn {
    padding: 9px 16px;
    border-radius: 6px;
    font-weight: bold;
@@ -285,13 +291,15 @@ header {
    transition: 0.3s;
 }
 
-#open-login-btn {
+#open-login-btn,
+.header-logout-btn {
    background: var(--card-bg);
    color: var(--brand);
    border: 1px solid var(--brand);
 }
 
-#open-login-btn:hover {
+#open-login-btn:hover,
+.header-logout-btn:hover {
    background: var(--brand);
    color: white;
 }
@@ -609,6 +617,36 @@ main > section.active-page.welcome {
    font-size: 14px;
 }
 
+.notice-filters {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 8px;
+   margin-top: 12px;
+}
+
+.filter-btn {
+   padding: 6px 14px;
+   border-radius: 20px;
+   border: 1px solid var(--brand);
+   background: var(--card-bg);
+   color: var(--brand);
+   font-size: 12px;
+   font-weight: bold;
+   cursor: pointer;
+   transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+   background: var(--brand);
+   color: white;
+}
+
+body.dark-mode .filter-btn.active {
+   color: #131722;
+}
+
 .notice-container {
    display: grid;
    grid-template-columns: repeat(2, 1fr);
@@ -803,6 +841,38 @@ tbody tr:hover {
    margin-bottom: 8px;
 }
 
+.sample-account-box {
+   background: var(--surface-bg);
+   border: 1px solid var(--lavender);
+   border-radius: 8px;
+   padding: 10px 12px;
+   margin-bottom: 12px;
+   font-size: 12px;
+}
+
+.sample-account-box code {
+   font-weight: bold;
+   color: var(--brand);
+}
+
+.sample-fill-btn {
+   margin-top: 6px;
+   padding: 5px 12px;
+   border: 1px solid var(--brand);
+   border-radius: 5px;
+   background: var(--card-bg);
+   color: var(--brand);
+   font-size: 12px;
+   font-weight: bold;
+   cursor: pointer;
+   transition: 0.2s;
+}
+
+.sample-fill-btn:hover {
+   background: var(--brand);
+   color: white;
+}
+
 .modal-content form {
    text-align: left;
 }
@@ -854,7 +924,7 @@ tbody tr:hover {
 
 .welcome-modal-content .main-button {
    width: 100%;
-   margin-top: 10px;
+   margin-top: 14px;
 }
 
 /* KEEP HEADER, NAVIGATION AND FOOTER VISIBLE */

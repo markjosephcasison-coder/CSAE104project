@@ -42,9 +42,20 @@ sidebarToggle.addEventListener("click", () => {
 const pageSections = document.querySelectorAll("main > section");
 const navigationLinks = document.querySelectorAll(".sidebar-nav a");
 const viewModeBadge = document.getElementById("view-mode-badge");
+const headerAuthButtons = document.getElementById("header-auth-buttons");
+const headerLogoutBtn = document.getElementById("header-logout-btn");
 
 let isAuthenticated = false;
 let isViewOnlyMode = false;
+
+const updateHeaderAuthUI = () => {
+   if (headerAuthButtons) {
+      headerAuthButtons.hidden = isAuthenticated;
+   }
+   if (headerLogoutBtn) {
+      headerLogoutBtn.hidden = !isAuthenticated;
+   }
+};
 
 const setViewOnlyMode = (viewOnly) => {
    isViewOnlyMode = viewOnly;
@@ -169,6 +180,7 @@ const openSignupBtn = document.getElementById("open-signup-btn");
 const gateLoginBtn = document.getElementById("gate-login-btn");
 const gateSignupBtn = document.getElementById("gate-signup-btn");
 const viewNoticesOnlyBtn = document.getElementById("view-notices-only-btn");
+const useSampleAccountBtn = document.getElementById("use-sample-account-btn");
 
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
@@ -177,7 +189,8 @@ const loginMessage = document.getElementById("login-message");
 const signupMessage = document.getElementById("signup-message");
 
 const welcomeHeading = document.getElementById("welcome-heading");
-const logoutButton = document.getElementById("logout-button");
+const welcomeSubtext = document.getElementById("welcome-subtext");
+const continueHomeBtn = document.getElementById("continue-home-btn");
 
 const backHomeButtons = document.querySelectorAll("[data-back-home]");
 
@@ -266,9 +279,18 @@ if (gateSignupBtn) {
 if (viewNoticesOnlyBtn) {
    viewNoticesOnlyBtn.addEventListener("click", () => {
       isAuthenticated = false;
+      updateHeaderAuthUI();
       setViewOnlyMode(true);
       document.body.classList.add("gate-dismissed");
       showPage("notices");
+   });
+}
+
+if (useSampleAccountBtn) {
+   useSampleAccountBtn.addEventListener("click", () => {
+      document.getElementById("login-email").value = "admin";
+      document.getElementById("login-password").value = "123";
+      loginMessage.textContent = "";
    });
 }
 
@@ -286,7 +308,7 @@ openSignupBtn.addEventListener("click", () => {
    openModal(signupModal);
 });
 
-/* BACK TO HOME BUTTONS */
+/* BACK BUTTONS IN LOGIN / SIGNUP MODALS */
 
 backHomeButtons.forEach((button) => {
    button.addEventListener("click", () => {
@@ -383,11 +405,16 @@ loginForm.addEventListener("submit", (event) => {
    if (user) {
       loginForm.reset();
       isAuthenticated = true;
+      updateHeaderAuthUI();
       setViewOnlyMode(false);
       document.body.classList.add("gate-dismissed");
       showPage("home");
 
-      welcomeHeading.textContent = `Welcome, ${user.name}!`;
+      welcomeHeading.textContent = `Welcome Back, ${user.name}!`;
+      if (welcomeSubtext) {
+         welcomeSubtext.textContent =
+            "Welcome back to Bail Elementary School. Click Continue to go to the Home page.";
+      }
 
       openModal(welcomeModal);
    } else {
@@ -396,28 +423,44 @@ loginForm.addEventListener("submit", (event) => {
    }
 });
 
+/* CONTINUE TO HOME PAGE FROM WELCOME GREETING */
+
+if (continueHomeBtn) {
+   continueHomeBtn.addEventListener("click", () => {
+      closeAllModals();
+      document.body.classList.add("gate-dismissed");
+      showPage("home");
+   });
+}
+
 /* LOGOUT */
 
-logoutButton.addEventListener("click", () => {
-   closeAllModals();
-   isAuthenticated = false;
-   setViewOnlyMode(false);
-   document.body.classList.remove("gate-dismissed");
-   showPage("home");
-});
+if (headerLogoutBtn) {
+   headerLogoutBtn.addEventListener("click", () => {
+      closeAllModals();
+      isAuthenticated = false;
+      updateHeaderAuthUI();
+      setViewOnlyMode(false);
+      document.body.classList.remove("gate-dismissed");
+      showPage("home");
+   });
+}
 
 /* =========================================
-   NOTICES: RENDER, SEARCH & LOCALSTORAGE
+   NOTICES: RENDER, SEARCH, FILTER & LOCALSTORAGE
 ========================================= */
 
 const STORAGE_KEY = "bailNotices";
-const SEED_VERSION = "v3-events-updated";
+const SEED_VERSION = "v5-eight-notices";
 const SEED_VERSION_KEY = "bailNoticesSeedVersion";
 
 const noticeList = document.getElementById("notice-list");
 const noticeSearch = document.getElementById("notice-search");
+const filterButtons = document.querySelectorAll(".filter-btn");
 const noticeForm = document.getElementById("notice-form");
 const postMessage = document.getElementById("post-message");
+
+let activeCategory = "All";
 
 /* LOAD NOTICES */
 
@@ -500,19 +543,25 @@ const renderNotices = (items) => {
    });
 };
 
-/* MULTI-KEYWORD SEARCH */
+/* MULTI-KEYWORD SEARCH + CATEGORY FILTER */
 
 const filterByKeywords = () => {
    const rawQuery = noticeSearch.value.trim().toLowerCase();
 
    const keywords = rawQuery.split(/[\s,]+/).filter(Boolean);
 
-   if (keywords.length === 0) {
-      renderNotices(noticesData);
-      return;
-   }
-
    const filtered = noticesData.filter((notice) => {
+      const matchesCategory =
+         activeCategory === "All" || notice.category === activeCategory;
+
+      if (!matchesCategory) {
+         return false;
+      }
+
+      if (keywords.length === 0) {
+         return true;
+      }
+
       const combinedText =
          `${notice.title} ${notice.category} ${notice.date} ${notice.message}`.toLowerCase();
 
@@ -528,9 +577,21 @@ const filterByKeywords = () => {
 
 renderNotices(noticesData);
 
-/* SEARCH EVENT */
+/* SEARCH & FILTER EVENTS */
 
 noticeSearch.addEventListener("input", filterByKeywords);
+
+filterButtons.forEach((btn) => {
+   btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.category;
+
+      filterButtons.forEach((item) => {
+         item.classList.toggle("active", item === btn);
+      });
+
+      filterByKeywords();
+   });
+});
 
 /* =========================================
    SUBMIT NEW NOTICE
