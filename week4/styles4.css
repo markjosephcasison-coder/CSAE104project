@@ -1,3 +1,4 @@
+
 /* =========================================
    COLOR PALETTE
 ========================================= */
@@ -32,9 +33,7 @@
    GENERAL
 ========================================= */
 
-*,
-*::before,
-*::after {
+- {
    box-sizing: border-box;
    margin: 0;
    padding: 0;
@@ -45,9 +44,6 @@ html {
 }
 
 body {
-   min-height: 100vh;
-   display: flex;
-   flex-direction: column;
    font-family: "Trebuchet MS", Arial, sans-serif;
    background-color: var(--page-bg);
    color: var(--text-color);
@@ -69,7 +65,7 @@ img {
 }
 
 /* =========================================
-   SPLASH SCREEN & NOTICES BOARD GATE
+   SPLASH SCREEN
 ========================================= */
 
 #splash-screen {
@@ -118,99 +114,6 @@ img {
 #splash-screen.hide {
    opacity: 0;
    pointer-events: none;
-}
-
-.board-gate {
-   position: fixed;
-   inset: 0;
-   z-index: 1800;
-   background: var(--page-bg);
-   display: flex;
-   justify-content: center;
-   align-items: center;
-   padding: 20px;
-}
-
-body.gate-dismissed .board-gate {
-   display: none;
-}
-
-.board-gate-card {
-   background: var(--card-bg);
-   width: 100%;
-   max-width: 460px;
-   padding: 32px 26px;
-   border-radius: 12px;
-   text-align: center;
-   box-shadow: 0 8px 30px rgba(37, 37, 168, 0.12);
-}
-
-.board-gate-card h2 {
-   color: var(--brand);
-   font-size: 28px;
-   margin-bottom: 8px;
-}
-
-.board-gate-subtitle {
-   color: var(--muted-color);
-   font-size: 14px;
-   margin-bottom: 22px;
-}
-
-.board-gate-actions {
-   display: flex;
-   gap: 10px;
-   justify-content: center;
-   margin-bottom: 12px;
-}
-
-.board-gate-actions .main-button,
-.secondary-gate-btn {
-   flex: 1;
-   text-align: center;
-}
-
-.secondary-gate-btn {
-   background: var(--card-bg);
-   color: var(--brand);
-   border: 1px solid var(--brand);
-   border-radius: 6px;
-   padding: 11px 18px;
-   font-weight: bold;
-   font-size: 14px;
-   cursor: pointer;
-   transition: 0.3s;
-}
-
-.secondary-gate-btn:hover {
-   background: var(--surface-bg);
-}
-
-.view-only-btn {
-   width: 100%;
-   padding: 10px 16px;
-   border: 1px solid var(--lavender);
-   border-radius: 6px;
-   background: var(--surface-bg);
-   color: var(--brand);
-   font-size: 13px;
-   font-weight: bold;
-   cursor: pointer;
-   transition: 0.25s;
-}
-
-.view-only-btn:hover {
-   background: var(--lavender);
-}
-
-.view-mode-badge {
-   margin-left: 12px;
-   font-size: 12px;
-   font-weight: bold;
-   color: var(--brand);
-   background: var(--surface-bg);
-   padding: 4px 10px;
-   border-radius: 20px;
 }
 
 /* =========================================
@@ -280,14 +183,8 @@ header {
    gap: 8px;
 }
 
-.auth-buttons[hidden],
-.header-logout-btn[hidden] {
-   display: none;
-}
-
 #open-login-btn,
-#open-signup-btn,
-.header-logout-btn {
+#open-signup-btn {
    padding: 9px 16px;
    border-radius: 6px;
    font-weight: bold;
@@ -296,15 +193,13 @@ header {
    transition: 0.3s;
 }
 
-#open-login-btn,
-.header-logout-btn {
+#open-login-btn {
    background: var(--card-bg);
    color: var(--brand);
    border: 1px solid var(--brand);
 }
 
-#open-login-btn:hover,
-.header-logout-btn:hover {
+#open-login-btn:hover {
    background: var(--brand);
    color: white;
 }
@@ -426,7 +321,6 @@ body.sidebar-hidden footer {
 ========================================= */
 
 main {
-   flex: 1;
    width: auto;
    max-width: none;
    margin: 24px 24px 24px calc(var(--sidebar-width) + 24px);
@@ -623,36 +517,6 @@ main > section.active-page.welcome {
    font-size: 14px;
 }
 
-.notice-filters {
-   display: flex;
-   flex-wrap: wrap;
-   justify-content: center;
-   gap: 8px;
-   margin-top: 12px;
-}
-
-.filter-btn {
-   padding: 6px 14px;
-   border-radius: 20px;
-   border: 1px solid var(--brand);
-   background: var(--card-bg);
-   color: var(--brand);
-   font-size: 12px;
-   font-weight: bold;
-   cursor: pointer;
-   transition: 0.2s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-   background: var(--brand);
-   color: white;
-}
-
-body.dark-mode .filter-btn.active {
-   color: #131722;
-}
-
 .notice-container {
    display: grid;
    grid-template-columns: repeat(2, 1fr);
@@ -794,7 +658,7 @@ tbody tr:hover {
 .modal {
    display: none;
    position: fixed;
-   z-index: 1900;
+   z-index: 1500;
    top: var(--modal-top);
    right: 0;
    bottom: var(--modal-bottom);
@@ -845,38 +709,6 @@ tbody tr:hover {
 .modal-content > p:not(.form-message) {
    font-size: 13px;
    margin-bottom: 8px;
-}
-
-.sample-account-box {
-   background: var(--surface-bg);
-   border: 1px solid var(--lavender);
-   border-radius: 8px;
-   padding: 10px 12px;
-   margin-bottom: 12px;
-   font-size: 12px;
-}
-
-.sample-account-box code {
-   font-weight: bold;
-   color: var(--brand);
-}
-
-.sample-fill-btn {
-   margin-top: 6px;
-   padding: 5px 12px;
-   border: 1px solid var(--brand);
-   border-radius: 5px;
-   background: var(--card-bg);
-   color: var(--brand);
-   font-size: 12px;
-   font-weight: bold;
-   cursor: pointer;
-   transition: 0.2s;
-}
-
-.sample-fill-btn:hover {
-   background: var(--brand);
-   color: white;
 }
 
 .modal-content form {
@@ -930,7 +762,7 @@ tbody tr:hover {
 
 .welcome-modal-content .main-button {
    width: 100%;
-   margin-top: 14px;
+   margin-top: 10px;
 }
 
 /* KEEP HEADER, NAVIGATION AND FOOTER VISIBLE */
@@ -972,8 +804,6 @@ body.modal-open footer {
 ========================================= */
 
 footer {
-   margin-top: auto;
-   flex-shrink: 0;
    background: var(--surface-bg);
    color: var(--text-color);
    text-align: center;
@@ -1272,7 +1102,6 @@ body.dark-mode #sidebar-toggle {
       transition-duration: 0.01ms !important;
    }
 }
-
 /* BIGGER HEADER */
 
 header {
@@ -1295,7 +1124,6 @@ header {
 .school-info p {
     font-size: 14px;
 }
-
 /* LOGIN AND SIGNUP MODALS - VERTICAL SCROLLING */
 #login-modal,
 #signup-modal {
@@ -1338,7 +1166,6 @@ header {
     display: block;
     margin: 18px auto 5px;
 }
-
 /* FIX DARK MODE BACKGROUND FOR LOGIN AND SIGNUP */
 body.dark-mode {
     --light-lavender: #131722;
@@ -1362,4 +1189,4 @@ body.dark-mode .modal-content {
 /* Keep form labels readable */
 body.dark-mode .modal-content label {
     color: #F1F5F9;
-}
+}   

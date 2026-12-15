@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,24 +17,6 @@
       <div class="loader"></div>
    </div>
 
-   <!-- SCHOOL NOTICES BOARD GATE (AFTER SPLASH SCREEN) -->
-   <section id="notices-board-gate" class="board-gate" aria-label="School Notices Board Entry">
-      <div class="board-gate-card">
-         <p class="welcome-label">BAIL ELEMENTARY SCHOOL</p>
-         <h2>School Notices Board</h2>
-         <p class="board-gate-subtitle">Be updated on what is happening to our school</p>
-
-         <div class="board-gate-actions">
-            <button id="gate-login-btn" type="button" class="main-button">Log In</button>
-            <button id="gate-signup-btn" type="button" class="secondary-gate-btn">Sign Up</button>
-         </div>
-
-         <button id="view-notices-only-btn" type="button" class="view-only-btn">
-            Just Look at the Notices
-         </button>
-      </div>
-   </section>
-
    <!-- HEADER -->
    <header>
       <div class="school-brand">
@@ -47,12 +30,10 @@
       <div class="header-actions">
          <button id="theme-toggle" type="button">Dark Mode</button>
 
-         <div class="auth-buttons" id="header-auth-buttons">
+         <div class="auth-buttons">
             <button id="open-login-btn" type="button">Log In</button>
             <button id="open-signup-btn" type="button">Sign Up</button>
          </div>
-
-         <button id="header-logout-btn" type="button" class="header-logout-btn" hidden>Log Out</button>
       </div>
    </header>
 
@@ -60,7 +41,6 @@
    <div class="navigation-bar">
       <button id="sidebar-toggle" type="button"
          aria-label="Hide navigation" aria-expanded="true">☰</button>
-      <span id="view-mode-badge" class="view-mode-badge" hidden>Guest Mode (Notices Only)</span>
    </div>
 
    <!-- SIDEBAR -->
@@ -145,13 +125,6 @@
          <div class="notice-toolbar">
             <input type="text" id="notice-search"
                placeholder="Search notices..." aria-label="Search notices">
-            <div class="notice-filters" role="group" aria-label="Filter notices by category">
-               <button type="button" class="filter-btn active" data-category="All">All</button>
-               <button type="button" class="filter-btn" data-category="Announcement">Announcement</button>
-               <button type="button" class="filter-btn" data-category="Event">Event</button>
-               <button type="button" class="filter-btn" data-category="Academic">Academic</button>
-               <button type="button" class="filter-btn" data-category="General">General</button>
-            </div>
          </div>
 
          <div class="notice-container" id="notice-list"></div>
@@ -247,14 +220,9 @@
          <h2>Log In</h2>
          <p>Welcome back to Bail Elementary School.</p>
 
-         <div class="sample-account-box">
-            <p><strong>Sample Account:</strong> Username: <code>admin</code> | Password: <code>123</code></p>
-            <button type="button" id="use-sample-account-btn" class="sample-fill-btn">Use Sample Account</button>
-         </div>
-
          <form id="login-form">
-            <label for="login-email">Username or Email Address</label>
-            <input type="text" id="login-email" placeholder="Enter admin or your email" required>
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="Enter your email" required>
 
             <label for="login-password">Password</label>
             <input type="password" id="login-password" placeholder="Enter your password" required>
@@ -263,7 +231,7 @@
          </form>
 
          <p id="login-message" class="form-message" aria-live="polite"></p>
-         <button type="button" class="back-home-btn" data-back-home>Back</button>
+         <button type="button" class="back-home-btn" data-back-home>Back to Home Page</button>
       </div>
    </div>
 
@@ -290,19 +258,20 @@
          </form>
 
          <p id="signup-message" class="form-message" aria-live="polite"></p>
-         <button type="button" class="back-home-btn" data-back-home>Back</button>
+         <button type="button" class="back-home-btn" data-back-home>Back to Home Page</button>
       </div>
    </div>
 
    <!-- WELCOME MODAL -->
    <div id="welcome-modal" class="modal">
       <div class="modal-content welcome-modal-content">
-         <h2 id="welcome-heading">Welcome Back!</h2>
-         <p id="welcome-subtext">Welcome back to Bail Elementary School. You now have full access to the website.</p>
-         <button id="continue-home-btn" class="main-button" type="button">Continue to Home Page</button>
+         <h2 id="welcome-heading">Welcome!</h2>
+         <p>You have successfully logged in to Bail Elementary School.</p>
+         <button id="logout-button" class="main-button" type="button">Log Out</button>
+         <button type="button" class="back-home-btn" data-back-home>Back to Home Page</button>
       </div>
    </div>
 
    <script type="module" src="script.js"></script>
 </body>
-</html>
+</html>        
